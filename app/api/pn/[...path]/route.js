@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
 // Server-only: PN_API_URL (Render Paynix server). Browser ise nahi dekhta.
-const API = process.env.PN_API_URL || '';
+const API = process.env.PN_API_URL || 'https://paynix-wsf6.onrender.com';
 const COOKIE = 'pn_token';
 const AUTH_PATHS = ['login', 'signup'];
 
