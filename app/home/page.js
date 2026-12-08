@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Send, ArrowRight, Landmark, CreditCard, Globe, HandCoins, LayoutGrid } from 'lucide-react';
 import { api } from '../../lib/api';
 import { Shell } from '../../components/Shell';
+import I from '../../components/Icon';
 
 const CATS = [
-  [Landmark, 'Banking'], [CreditCard, 'Credit Card'], [Globe, 'Demat A/C'],
-  [HandCoins, 'Investment'], [LayoutGrid, 'All Categories'],
+  ['landmark', 'Banking'], ['credit-card', 'Credit Card'], ['globe', 'Demat A/C'],
+  ['hand-coins', 'Invesment'], ['layout-grid', 'All Categories'],
 ];
 
 export default function Home() {
@@ -24,41 +24,43 @@ export default function Home() {
   return (
     <Shell>
       <div className="pad">
-        <h2 className="mt-8 text-lg font-bold">Welcome, {me?.first_name || ''}</h2>
+        <h2 style={{ marginTop: 40, fontSize: 19 }}>Welcome, {me?.first_name || ''}</h2>
 
-        <div className="card mt-5 flex items-center justify-between">
-          <div>
+        <div className="tg">
+          <div className="tg-t">
             <b>Join Paynix<br />Telegram Channel</b>
-            <p className="mt-1 text-sm text-mu">We will inform new campaigns and updates here</p>
-            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 rounded-full bg-cr px-4 py-2 text-sm font-bold text-bg">
-              Join Now <ArrowRight size={14} />
+            <p>We will inform new campaigns and updates here</p>
+            <a className="tg-b" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+              Join Now <I n="arrow-right" s={14} />
             </a>
           </div>
-          <Send size={40} className="text-ok" />
+          <div className="tg-art">
+            <span className="t1"><I n="send" s={38} /></span>
+            <span className="t2"><I n="send" s={18} /></span>
+            <span className="t3"><I n="send" s={13} /></span>
+          </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-5 gap-2 text-center text-[11px] text-mu">
-          {CATS.map(([Icon, label]) => (
-            <div key={label} className="flex flex-col items-center gap-2">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-card"><Icon size={22} /></span>
-              {label}
-            </div>
+        <div className="cats">
+          {CATS.map(([icon, label]) => (
+            <div key={label}><s><I n={icon} s={24} /></s>{label}</div>
           ))}
         </div>
 
-        <h2 className="mb-5 mt-8 text-center text-base font-bold tracking-widest">FEATURED OFFERS</h2>
-        {offers.length === 0 && <p className="text-center text-sm text-mu">Abhi koi offer nahi</p>}
-        {offers.map((o) => (
-          <div key={o.key} className="card mb-3 flex items-center justify-between">
-            <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-card2 font-bold">{o.name[0]}</div>
-              <p className="mt-2 text-sm">{o.name}</p>
+        <h2 style={{ margin: '0 0 24px', fontSize: 18, letterSpacing: 2, display: 'flex', justifyContent: 'center', gap: 12, alignItems: 'center' }}>
+          Featured Offers <span style={{ color: 'var(--ok)', display: 'grid' }}><I n="refresh-cw" s={20} /></span>
+        </h2>
+
+        {offers.length === 0 && <p style={{ textAlign: 'center', color: 'var(--mu)' }}>Abhi koi offer nahi</p>}
+        <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 8 }}>
+          {offers.map((o) => (
+            <div key={o.key} className="oc">
+              <div className="lg"><b>{(o.name || '?')[0]}</b></div>
+              <p>{o.name}</p>
+              <Link href={'/offer/' + encodeURIComponent(o.key)} className="btn"><I n="arrow-right" s={20} /></Link>
             </div>
-            <Link href={'/offer/' + encodeURIComponent(o.key)} className="btn w-auto px-4 py-2">
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </Shell>
   );
