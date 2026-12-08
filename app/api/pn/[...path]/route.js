@@ -25,14 +25,17 @@ async function proxy(req, { params }) {
       cache: 'no-store',
     });
   } catch (e) {
-    return NextResponse.json({ error: 'Server se connect nahi ho paya' }, { status: 502 });
+    console.error('PROXY FETCH ERROR', url, e && e.message, e && e.cause && e.cause.message);
+    return NextResponse.json(
+      { error: 'Server se connect nahi ho paya', detail: String((e && e.message) || e) },
+      { status: 502 }
+    );
   }
 
   const text = await upstream.text();
   let data = null;
   try { data = JSON.parse(text); } catch (e) {}
 
-  // Login / signup par token cookie me, browser ko token nahi
   if (AUTH_PATHS.includes(p) && upstream.ok && data && data.token) {
     const { token, ...rest } = data;
     const out = NextResponse.json(rest, { status: upstream.status });
