@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api } from '../../lib/api';
 
 // Share mode landing: user UPI (uska hissa yahin jayega) + Gmail (install mail yahin jayega)
-export default function Landing() {
+function LandingForm() {
   const params = useSearchParams();
   const code = params.get('code') || '';
   const [gmail, setGmail] = useState('');
@@ -37,5 +37,13 @@ export default function Landing() {
         <button className="btn btn-o" disabled={busy || !code}>{busy ? 'Ruko...' : 'Apply Now'}</button>
       </form>
     </div>
+  );
+}
+
+export default function Landing() {
+  return (
+    <Suspense fallback={null}>
+      <LandingForm />
+    </Suspense>
   );
     }
