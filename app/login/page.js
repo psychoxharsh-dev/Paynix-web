@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
+import I from '../../components/Icon';
 
 export default function Login() {
   const router = useRouter();
@@ -20,21 +21,27 @@ export default function Login() {
       router.replace('/home');
     } catch (ex) {
       setErr(ex.message);
-    } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="wrap">
-      <form onSubmit={submit} className="pad flex flex-col gap-3 pt-20">
-        <h2 className="mb-2 text-xl font-bold">Login</h2>
-        <input className="field" type="email" placeholder="Gmail" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <input className="field" type="password" placeholder="Password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        {err && <p className="text-sm text-bad">{err}</p>}
-        <button className="btn btn-o mt-2" disabled={busy}>{busy ? 'Ruko...' : 'Log in'}</button>
-        <Link href="/signup" className="mt-2 text-center text-sm text-mu underline">New user? SIGN UP</Link>
-      </form>
+    <div className="ov">
+      <div className="sheet">
+        <Link href="/" className="x"><I n="circle-x" s={24} /></Link>
+        <h3>Login</h3>
+        <form onSubmit={submit}>
+          <input type="email" placeholder="Gmail" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" placeholder="Password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          <div className="cf">
+            <span><I n="shield-check" s={20} />Verified</span>
+            <span>Protected by Captcha</span>
+          </div>
+          {err && <p style={{ color: 'var(--bad)', fontSize: 13, marginBottom: 12 }}>{err}</p>}
+          <button className="btn w" disabled={busy}>{busy ? 'Ruko...' : 'Log in'}</button>
+        </form>
+        <Link href="/signup" className="lnk">New user? SIGN UP</Link>
+      </div>
     </div>
   );
-  }
+    }
