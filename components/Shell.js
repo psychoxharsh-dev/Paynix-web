@@ -1,48 +1,53 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, IndianRupee, TrendingUp, CircleHelp } from 'lucide-react';
+import I from './Icon';
 
 const NAV = [
-  { href: '/home', label: 'Home', Icon: Home },
-  { href: '/earnings', label: 'Earnings', Icon: IndianRupee },
-  { href: '/leaders', label: 'Leaderboards', Icon: TrendingUp },
-  { href: '/how', label: 'How it works', Icon: CircleHelp },
+  ['/home', 'house', 'Home'],
+  ['/earnings', 'indian-rupee', 'Earnings'],
+  ['/leaders', 'trending-up', 'Leaderboards'],
+  ['/how', 'circle-help', 'How it works?'],
 ];
 
-// Har logged-in screen ka header + bottom nav
-export function Header() {
+// Aapke HTML ka header (cream curve) + bottom nav
+export function Header({ back = false, small = false }) {
   return (
-    <header className="flex items-center justify-between px-5 pt-6 pb-2">
-      <span className="serif text-2xl font-bold">Paynix</span>
-      <Link href="/profile" className="text-sm text-mu">Profile</Link>
-    </header>
+    <div className={'hd ' + (small ? 'sm' : '')}>
+      {back && (
+        <button className="back" onClick={() => history.back()}><I n="arrow-left" s={26} /></button>
+      )}
+      <div className="logo"><I n="piggy-bank" s={32} />Paynix</div>
+      {back && (
+        <Link href="/profile" className="av"><I n="user" s={20} /></Link>
+      )}
+    </div>
   );
 }
 
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav className="fixed bottom-0 left-1/2 z-20 flex w-full max-w-md -translate-x-1/2 justify-around border-t border-card2 bg-bg px-2 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
-      {NAV.map(({ href, label, Icon }) => {
+    <div className="nav sticky">
+      {NAV.map(([href, icon, label]) => {
         const on = path === href;
         return (
-          <Link key={href} href={href} className={'flex flex-col items-center gap-1 text-[11px] ' + (on ? 'text-ok' : 'text-mu')}>
-            <Icon size={20} />
+          <Link key={href} href={href} className={on ? 'on' : ''}>
+            {on ? <i><I n={icon} s={22} /></i> : <I n={icon} s={24} />}
             {label}
           </Link>
         );
       })}
-    </nav>
+    </div>
   );
 }
 
-export function Shell({ children }) {
+export function Shell({ children, back = false, small = false }) {
   return (
-    <div className="wrap">
-      <Header />
+    <div id="app">
+      <Header back={back} small={small} />
       {children}
       <BottomNav />
     </div>
   );
-               }
+        }
